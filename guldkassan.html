@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guldkassan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1A1330;
+    --surface:#2A1F45;
+    --surface-2:#352852;
+    --gold:#F5B942;
+    --gold-light:#FFD873;
+    --cream:#FAF4E8;
+    --pink:#F2437E;
+    --teal:#2FD8B8;
+    --coral:#FF6F5B;
+    --violet:#9B6DFF;
+    --line:rgba(255,255,255,0.14);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(600px 400px at 15% -5%, rgba(242,67,126,0.35), transparent 60%),
+      radial-gradient(500px 380px at 100% 15%, rgba(47,216,184,0.28), transparent 60%),
+      radial-gradient(600px 500px at 0% 85%, rgba(155,109,255,0.3), transparent 60%),
+      radial-gradient(500px 400px at 100% 100%, rgba(245,185,66,0.25), transparent 60%),
+      var(--ink);
+    color:var(--cream);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:460px;
+    margin:0 auto;
+    padding:2.5rem 1.5rem 3.5rem;
+    position:relative;
+    overflow:hidden;
+  }
+  .coin{
+    position:absolute;
+    border-radius:50%;
+    opacity:0.5;
+    filter:blur(1px);
+  }
+  .coin.c1{width:120px;height:120px;top:-40px;right:-40px;background:linear-gradient(135deg,var(--gold-light),var(--pink));opacity:0.35;}
+  .coin.c2{width:70px;height:70px;bottom:10%;left:-30px;background:linear-gradient(135deg,var(--teal),var(--violet));opacity:0.3;}
+  .coin.c3{width:50px;height:50px;top:38%;left:88%;background:linear-gradient(135deg,var(--coral),var(--gold));opacity:0.3;}
+
+  header{position:relative;text-align:center;padding-top:1rem;margin-bottom:2rem;}
+  .mark{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:56px;height:56px;
+    border-radius:50%;
+    background:conic-gradient(from 180deg, var(--gold-light), var(--pink), var(--violet), var(--teal), var(--gold-light));
+    margin-bottom:1rem;
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:800;
+    font-size:1.4rem;
+    color:var(--ink);
+    animation:spin 7s linear infinite;
+  }
+  @keyframes spin{0%{transform:rotateY(0)}45%{transform:rotateY(180deg)}55%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+  h1{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:800;
+    font-size:2.4rem;
+    letter-spacing:-0.02em;
+    margin:0 0 0.5rem;
+    background:linear-gradient(90deg, var(--gold-light), var(--pink) 55%, var(--teal));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .tagline{
+    font-size:0.98rem;
+    color:rgba(248,242,227,0.72);
+    line-height:1.5;
+    margin:0 auto;
+    max-width:320px;
+  }
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:1.75rem 1.5rem;
+    margin-bottom:1.5rem;
+    position:relative;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    top:0;left:1.5rem;right:1.5rem;
+    height:3px;
+    border-radius:0 0 3px 3px;
+    background:linear-gradient(90deg, var(--pink), var(--gold-light), var(--teal));
+  }
+  .card h2{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:1.15rem;
+    font-weight:700;
+    margin:0 0 0.25rem;
+    color:var(--cream);
+  }
+  .card .sub{
+    font-size:0.85rem;
+    color:rgba(248,242,227,0.55);
+    margin:0 0 1.4rem;
+  }
+
+  label{
+    display:block;
+    font-size:0.78rem;
+    font-weight:600;
+    color:var(--gold-light);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    margin:0 0 0.4rem;
+  }
+  .field:nth-of-type(2) label{color:var(--pink);}
+  .field:nth-of-type(3) label{color:var(--teal);}
+  .field:nth-of-type(4) label{color:var(--coral);}
+  .field{margin-bottom:1.1rem;}
+  input{
+    width:100%;
+    background:var(--surface-2);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:0.85rem 0.9rem;
+    font-size:1rem;
+    color:var(--cream);
+    font-family:'Inter',sans-serif;
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  input::placeholder{color:rgba(250,244,232,0.35);}
+  input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,185,66,0.18);}
+
+  button.submit{
+    width:100%;
+    background:linear-gradient(90deg, var(--pink), var(--coral) 50%, var(--gold));
+    color:var(--ink);
+    border:none;
+    border-radius:12px;
+    padding:1rem;
+    font-size:1rem;
+    font-weight:700;
+    font-family:'Inter',sans-serif;
+    cursor:pointer;
+    margin-top:0.4rem;
+    transition:transform .12s ease, filter .15s ease;
+  }
+  button.submit:active{transform:scale(0.98);}
+  button.submit:hover{filter:brightness(1.08);}
+  button.submit:disabled{opacity:0.6;cursor:default;}
+
+  .error{color:var(--pink);font-size:0.82rem;margin-top:0.6rem;display:none;}
+
+  .success{
+    display:none;
+    text-align:center;
+    padding:1rem 0 0.4rem;
+  }
+  .success .check{
+    width:48px;height:48px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--teal), var(--gold-light));
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 1rem;
+  }
+  .success .check svg{width:24px;height:24px;}
+  .success h2{color:var(--cream);}
+  .success p{color:rgba(248,242,227,0.65);font-size:0.9rem;margin:0;}
+
+  .social-title{
+    text-align:center;
+    font-size:0.78rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:rgba(248,242,227,0.5);
+    margin:0 0 0.9rem;
+  }
+  .social-row{display:flex;gap:0.75rem;}
+  .social-btn{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:0.5rem;
+    padding:0.9rem;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:0.92rem;
+    border:1px solid var(--line);
+    color:var(--cream);
+    background:var(--surface);
+    transition:background .15s ease, transform .12s ease, border-color .15s ease;
+  }
+  .social-btn:active{transform:scale(0.97);}
+  .social-btn.ig{background:linear-gradient(135deg,#4f5bd5,#962fbf,#d62976,#fa7e1e,#feda75);border-color:transparent;}
+  .social-btn.ig:hover{filter:brightness(1.08);}
+  .social-btn.tt{background:linear-gradient(135deg, var(--teal), var(--violet));border-color:transparent;}
+  .social-btn.tt:hover{filter:brightness(1.08);}
+  .social-btn svg{width:20px;height:20px;flex-shrink:0;}
+
+  footer{text-align:center;margin-top:2rem;font-size:0.78rem;color:rgba(248,242,227,0.35);}
+
+  .confetti{
+    position:fixed;
+    top:-20px;
+    width:8px;height:8px;
+    background:var(--gold-light);
+    border-radius:50%;
+    pointer-events:none;
+    animation:fall linear forwards;
+  }
+  @keyframes fall{
+    to{transform:translateY(110vh) rotate(540deg);opacity:0;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="coin c1"></div>
+  <div class="coin c2"></div>
+  <div class="coin c3"></div>
+
+  <header>
+    <div class="mark">G</div>
+    <h1>Guldkassan</h1>
+    <p class="tagline">Fyll i dina uppgifter nedan så är du med &mdash; och glöm inte att följa oss!</p>
+  </header>
+
+  <div class="card">
+    <div id="formView">
+      <h2>Anmäl dig</h2>
+      <p class="sub">Det tar mindre än en minut.</p>
+
+      <form id="signupForm" novalidate>
+        <div class="field">
+          <label for="name">Namn</label>
+          <input id="name" type="text" placeholder="För- och efternamn" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="klass">Klass</label>
+          <input id="klass" type="text" placeholder="T.ex. 9B" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="skola">Skola</label>
+          <input id="skola" type="text" placeholder="Namnet på din skola" autocomplete="organization" required>
+        </div>
+        <div class="field">
+          <label for="phone">Telefonnummer</label>
+          <input id="phone" type="tel" placeholder="07X-XXX XX XX" autocomplete="tel" required>
+        </div>
+        <button type="submit" class="submit" id="submitBtn">Skicka in</button>
+        <p class="error" id="errorMsg">Fyll i alla fält innan du skickar.</p>
+      </form>
+    </div>
+
+    <div class="success" id="successView">
+      <div class="check">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#171410" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <h2>Tack, du är anmäld!</h2>
+      <p>Vi hörs snart. Glöm inte att följa oss nedan.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="social-title">Följ Guldkassan</p>
+    <div class="social-row">
+      <a class="social-btn ig" href="https://www.instagram.com/guldkassan/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+      <a class="social-btn tt" href="https://tiktok.com/@guldkassan" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 2h-3.2v13.2a2.9 2.9 0 1 1-2.9-2.9c.28 0 .55.03.8.1V9.1a6.1 6.1 0 1 0 5.3 6.05V8.4a7.6 7.6 0 0 0 4.3 1.3V6.5a4.3 4.3 0 0 1-4.3-4.3z"/></svg>
+        TikTok
+      </a>
+    </div>
+  </div>
+
+  <footer>Guldkassan &middot; dina uppgifter sparas endast för det här syftet</footer>
+</div>
+
+<script>
+async function saveSignup(data){
+  const id = 'signup:' + Date.now() + '_' + Math.random().toString(36).slice(2,8);
+  await window.storage.set(id, JSON.stringify(data), true);
+}
+
+function burstConfetti(){
+  const colors = ['#EAC873','#C89B3C','#F8F2E3'];
+  for(let i=0;i<24;i++){
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.background = colors[Math.floor(Math.random()*colors.length)];
+    el.style.animationDuration = (2 + Math.random()*1.5) + 's';
+    el.style.width = el.style.height = (5 + Math.random()*6) + 'px';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 3600);
+  }
+}
+
+const form = document.getElementById('signupForm');
+const errorMsg = document.getElementById('errorMsg');
+const submitBtn = document.getElementById('submitBtn');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const klass = document.getElementById('klass').value.trim();
+  const skola = document.getElementById('skola').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+
+  if(!name || !klass || !skola || !phone){
+    errorMsg.style.display = 'block';
+    return;
+  }
+  errorMsg.style.display = 'none';
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Skickar...';
+
+  try{
+    await saveSignup({name, klass, skola, phone, timestamp: new Date().toISOString()});
+    document.getElementById('formView').style.display = 'none';
+    document.getElementById('successView').style.display = 'block';
+    burstConfetti();
+  }catch(err){
+    errorMsg.textContent = 'Något gick fel, försök igen.';
+    errorMsg.style.display = 'block';
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Skicka in';
+  }
+});
+</script>
+</body>
+</html>
